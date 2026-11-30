@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\build\CMakeFiles\4e2b6bd35c9722284017fba7b326c32c\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{6518AEE4-C0EB-32FD-8F06-0E6D1CFB60AD}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

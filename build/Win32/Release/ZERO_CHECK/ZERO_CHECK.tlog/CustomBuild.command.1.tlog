@@ -1,0 +1,10 @@
+^E:\GAMES\STEAM\STEAMAPPS\COMMON\GRAND THEFT AUTO SAN ANDREAS\MODLOADER\01B-ADVANCEDGAMEPADAIMASSIST\_REPO\GTASA-ADVANCED-GAMEPAD-AIMASSIST\BUILD\CMAKEFILES\4E2B6BD35C9722284017FBA7B326C32C\GENERATE.STAMP.RULE
+setlocal
+C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe "-SE:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist" "-BE:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/build/CoDAimSA.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
