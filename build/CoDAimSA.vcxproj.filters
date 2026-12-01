@@ -16,6 +16,9 @@
     <ClCompile Include="E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\src\AimSensibility.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\src\Logger.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\CMakeLists.txt" />

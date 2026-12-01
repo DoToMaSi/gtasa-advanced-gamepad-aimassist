@@ -13,6 +13,7 @@ add_library(CoDAimSA SHARED
     src/InputMath.cpp
     src/AimAssist.cpp
     src/AimSensibility.cpp
+    src/Logger.cpp
 )
 
 target_include_directories(CoDAimSA PRIVATE
@@ -25,6 +26,7 @@ target_include_directories(CoDAimSA PRIVATE
     ${PLUGIN_SDK_DIR}/shared/game
     ${PLUGIN_SDK_DIR}/shared/extensions
     ${PLUGIN_SDK_DIR}/shared/dxsdk
+    ${PLUGIN_SDK_DIR}/injector
 )
 
 target_compile_definitions(CoDAimSA PRIVATE
@@ -69,9 +71,14 @@ set_target_properties(CoDAimSA PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY_DEBUG "${CMAKE_CURRENT_SOURCE_DIR}/../../"
 )
 
+# Only seed the deployed INI if missing — never clobber player tweaks.
 add_custom_command(TARGET CoDAimSA POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_SOURCE_DIR}/CoDAimSA.ini"
-        "${CMAKE_CURRENT_SOURCE_DIR}/../../CoDAimSA.ini"
-    COMMENT "Copy CoDAimSA.ini next to ASI"
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../CoDAimSA.ini.example"
+    COMMAND ${CMAKE_COMMAND}
+        -DSRC=${CMAKE_CURRENT_SOURCE_DIR}/CoDAimSA.ini
+        -DDST=${CMAKE_CURRENT_SOURCE_DIR}/../../CoDAimSA.ini
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/CopyIniIfMissing.cmake
+    COMMENT "Seed CoDAimSA.ini if missing; always refresh .example"
 )

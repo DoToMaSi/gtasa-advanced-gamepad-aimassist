@@ -6,7 +6,8 @@ enum class CurveType { Standard, Dynamic, Linear };
 enum class AAPreset { Full, Regular, Precision };
 
 struct Config {
-    bool enabled = true;
+    // Aim assist master switch (legacy key "Enabled" still accepted)
+    bool aimAssistEnabled = true;
     AAPreset preset = AAPreset::Regular;
     bool useCustomOverrides = false;
     int reloadKey = 0x79; // VK_F10
@@ -37,8 +38,7 @@ struct Config {
     bool ignoreFriendlyGangs = true;
     bool ignoreCopsWhenNoWantedLevel = true;
 
-    // Replaces 06d-AimSensibility
-    float sensibMult = 0.4f;
+    float sensibMult = 1.0f;
     float sniperSensibMult = 0.4f;
 };
 

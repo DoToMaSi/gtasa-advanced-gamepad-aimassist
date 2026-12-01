@@ -87,7 +87,7 @@
   <PropertyGroup />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -115,10 +115,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;GTASA;GTAGAME_NAME=\"San Andreas\";GTAGAME_ABBR=\"SA\";GTAGAME_ABBRLOW=\"sa\";GTAGAME_PROTAGONISTNAME=\"CJ\";GTAGAME_CITYNAME=\"San Andreas\";_DX9_SDK_INSTALLED;PLUGIN_SGV_10US;RW;GINPUT_COMPILE_SA_VERSION;TARGET_NAME=R\"(CoDAimSA)\";CMAKE_INTDIR=\"Debug\";CoDAimSA_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -126,9 +126,11 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message>Copy CoDAimSA.ini next to ASI</Message>
+      <Message>Seed CoDAimSA.ini if missing; always refresh .example</Message>
       <Command>setlocal
-C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -E copy_if_different "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini"
+C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -E copy_if_different "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini.example"
+if %errorlevel% neq 0 goto :cmEnd
+C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe "-DSRC=E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "-DDST=E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini" -P "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/cmake/CopyIniIfMissing.cmake"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -157,7 +159,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -186,10 +188,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;GTASA;GTAGAME_NAME=\"San Andreas\";GTAGAME_ABBR=\"SA\";GTAGAME_ABBRLOW=\"sa\";GTAGAME_PROTAGONISTNAME=\"CJ\";GTAGAME_CITYNAME=\"San Andreas\";_DX9_SDK_INSTALLED;PLUGIN_SGV_10US;RW;GINPUT_COMPILE_SA_VERSION;TARGET_NAME=R\"(CoDAimSA)\";CMAKE_INTDIR=\"Release\";CoDAimSA_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -197,9 +199,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message>Copy CoDAimSA.ini next to ASI</Message>
+      <Message>Seed CoDAimSA.ini if missing; always refresh .example</Message>
       <Command>setlocal
-C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -E copy_if_different "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini"
+C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -E copy_if_different "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini.example"
+if %errorlevel% neq 0 goto :cmEnd
+C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe "-DSRC=E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "-DDST=E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini" -P "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/cmake/CopyIniIfMissing.cmake"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -228,7 +232,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -257,10 +261,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;GTASA;GTAGAME_NAME=\"San Andreas\";GTAGAME_ABBR=\"SA\";GTAGAME_ABBRLOW=\"sa\";GTAGAME_PROTAGONISTNAME=\"CJ\";GTAGAME_CITYNAME=\"San Andreas\";_DX9_SDK_INSTALLED;PLUGIN_SGV_10US;RW;GINPUT_COMPILE_SA_VERSION;TARGET_NAME=R\"(CoDAimSA)\";CMAKE_INTDIR=\"MinSizeRel\";CoDAimSA_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -268,9 +272,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message>Copy CoDAimSA.ini next to ASI</Message>
+      <Message>Seed CoDAimSA.ini if missing; always refresh .example</Message>
       <Command>setlocal
-C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -E copy_if_different "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini"
+C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -E copy_if_different "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini.example"
+if %errorlevel% neq 0 goto :cmEnd
+C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe "-DSRC=E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "-DDST=E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini" -P "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/cmake/CopyIniIfMissing.cmake"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -299,7 +305,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -327,10 +333,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;GTASA;GTAGAME_NAME=\"San Andreas\";GTAGAME_ABBR=\"SA\";GTAGAME_ABBRLOW=\"sa\";GTAGAME_PROTAGONISTNAME=\"CJ\";GTAGAME_CITYNAME=\"San Andreas\";_DX9_SDK_INSTALLED;PLUGIN_SGV_10US;RW;GINPUT_COMPILE_SA_VERSION;TARGET_NAME=R\"(CoDAimSA)\";CMAKE_INTDIR=\"RelWithDebInfo\";CoDAimSA_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\include;D:\Tools\plugin-sdk\plugin_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa;D:\Tools\plugin-sdk\plugin_sa\game_sa\enums;D:\Tools\plugin-sdk\plugin_sa\game_sa\rw;D:\Tools\plugin-sdk\shared;D:\Tools\plugin-sdk\shared\game;D:\Tools\plugin-sdk\shared\extensions;D:\Tools\plugin-sdk\shared\dxsdk;D:\Tools\plugin-sdk\injector;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -338,9 +344,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message>Copy CoDAimSA.ini next to ASI</Message>
+      <Message>Seed CoDAimSA.ini if missing; always refresh .example</Message>
       <Command>setlocal
-C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -E copy_if_different "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini"
+C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -E copy_if_different "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini.example"
+if %errorlevel% neq 0 goto :cmEnd
+C:\Users\dotom\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe "-DSRC=E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/CoDAimSA.ini" "-DDST=E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/../../CoDAimSA.ini" -P "E:/Games/Steam/steamapps/common/Grand Theft Auto San Andreas/modloader/01b-AdvancedGamepadAimAssist/_repo/gtasa-advanced-gamepad-aimassist/cmake/CopyIniIfMissing.cmake"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -430,6 +438,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\src\InputMath.cpp" />
     <ClCompile Include="E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\src\AimAssist.cpp" />
     <ClCompile Include="E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\src\AimSensibility.cpp" />
+    <ClCompile Include="E:\Games\Steam\steamapps\common\Grand Theft Auto San Andreas\modloader\01b-AdvancedGamepadAimAssist\_repo\gtasa-advanced-gamepad-aimassist\src\Logger.cpp" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>

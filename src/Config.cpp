@@ -85,7 +85,13 @@ std::string GetConfigIniPath() {
 void LoadConfig(Config& cfg, const char* iniPath) {
     char buf[64] = {};
 
-    cfg.enabled = GetPrivateProfileIntA("General", "Enabled", 1, iniPath) != 0;
+    // Prefer AimAssistEnabled; fall back to legacy Enabled
+    if (GetPrivateProfileIntA("General", "AimAssistEnabled", -1, iniPath) >= 0) {
+        cfg.aimAssistEnabled = GetPrivateProfileIntA("General", "AimAssistEnabled", 1, iniPath) != 0;
+    } else {
+        cfg.aimAssistEnabled = GetPrivateProfileIntA("General", "Enabled", 1, iniPath) != 0;
+    }
+
     GetPrivateProfileStringA("General", "Preset", "Regular", buf, sizeof(buf), iniPath);
     cfg.preset = ParsePreset(buf);
     cfg.useCustomOverrides = GetPrivateProfileIntA("General", "UseCustomOverrides", 0, iniPath) != 0;
@@ -138,7 +144,7 @@ void LoadConfig(Config& cfg, const char* iniPath) {
     cfg.ignoreCopsWhenNoWantedLevel =
         GetPrivateProfileIntA("Safeguards", "IgnoreCopsWhenNoWantedLevel", 1, iniPath) != 0;
 
-    cfg.sensibMult = readFloat("AimSensibility", "SensibMult", 0.4f);
+    cfg.sensibMult = readFloat("AimSensibility", "SensibMult", 1.0f);
     cfg.sniperSensibMult = readFloat("AimSensibility", "SniperSensibMult", 0.4f);
 
     ApplyPreset(cfg);

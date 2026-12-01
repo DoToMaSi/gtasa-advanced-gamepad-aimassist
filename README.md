@@ -19,6 +19,16 @@ Win32 ASI plugin (plugin-sdk) that adds Call of Duty–style stick curves and 3-
 
 2. **Disable** `modloader/06d-AimSensibility` (rename/remove the folder or ASI). CoDAimSA already applies `SensibMult` / `SniperSensibMult`.
 
+## Logging
+
+Session log is written next to the ASI:
+
+`modloader/01b-AdvancedGamepadAimAssist/CoDAimSA.log`
+
+- C++ exceptions are caught and logged around config/hook setup
+- Access violations use MSVC `__try/__except` (SEH) around the aim hook and game tick
+- After 3 SEH faults, pad AA disables itself for the session (mouse sensibility stays on)
+
 ## Config
 
 Edit `CoDAimSA.ini`. Press **F10** in-game to reload.
